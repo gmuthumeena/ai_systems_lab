@@ -25,7 +25,7 @@ DAY_PLANNER_PROMPTS = {
 }
 
 # The version the API uses. Change it once you have compared all three.
-ACTIVE_VERSION = "v1"
+ACTIVE_VERSION = "v3"
 
 
 def day_prompt(city: str, interests: list[str]) -> str:
