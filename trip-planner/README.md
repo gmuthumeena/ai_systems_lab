@@ -26,6 +26,18 @@ Open http://localhost:8000/docs and try `POST /plan-day`:
 
 The response has `plan`, `input_tokens`, `output_tokens` and `ms`.
 
+## The Streamlit app
+
+```sh
+uv run streamlit run ui/streamlit_app.py
+```
+
+- **Trip Planner:** plan a day in a city. Each plan uses one LLM request.
+- **Weekly builds:** all 24 weeks of Season 1. Week 1 replays saved runs of the
+  three prompts for free, or runs them live with three requests.
+
+When a week ships, add `ui/weeks/weekNN.py` and it is marked as shipped.
+
 ## Choose the model
 
 The app uses the OpenAI SDK, so these three settings in `.env` pick the provider:
@@ -56,10 +68,12 @@ prompts to improve its products. Don't send anything private.
 core/llm.py          the only file that calls the LLM
 core/config.py       settings from .env
 core/prompts.py      system prompts v1 to v3
+core/plan_text.py    reads the stops out of a plan
 app/main.py          the API
+ui/                  the Streamlit app: planner, roadmap and weekly pages
 hello_llm.py         smallest possible call
 compare_prompts.py   runs the 3 prompts on 3 cities (9 requests)
-agents/              one folder per mini-project, starting with 01-trip-spec-parser
+agents/              one folder per mini-project, starting with trip_spec_parser
 ```
 
 ## Tests

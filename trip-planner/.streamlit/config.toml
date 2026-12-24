@@ -1,0 +1,47 @@
+[server]
+# Only this computer can open the app: anyone who can may spend the LLM quota.
+address = "localhost"
+showEmailPrompt = false
+# Serves ui/static/ at /app/static/ for the fonts and artwork.
+enableStaticServing = true
+
+[browser]
+gatherUsageStats = false
+
+# AI Systems Lab brand. ui/brand.css adds what a theme can't: glow, gradient, logo.
+[theme]
+base = "dark"
+primaryColor = "#2fe6f0"
+backgroundColor = "#010d1f"
+secondaryBackgroundColor = "#06264a"
+textColor = "#ffffff"
+borderColor = "#1b7f92"
+blueColor = "#2fe6f0"
+blueTextColor = "#2fe6f0"
+blueBackgroundColor = "rgba(47, 230, 240, 0.10)"
+chartCategoricalColors = ["#2fe6f0"]
+font = "Montserrat"
+headingFont = "Montserrat"
+
+[theme.sidebar]
+backgroundColor = "#021a33"
+
+[[theme.fontFaces]]
+family = "Montserrat"
+url = "app/static/Montserrat-Medium.ttf"
+weight = 500
+
+[[theme.fontFaces]]
+family = "Montserrat"
+url = "app/static/Montserrat-SemiBold.ttf"
+weight = 600
+
+[[theme.fontFaces]]
+family = "Montserrat"
+url = "app/static/Montserrat-Bold.ttf"
+weight = 700
+
+[[theme.fontFaces]]
+family = "Montserrat"
+url = "app/static/Montserrat-ExtraBold.ttf"
+weight = 800

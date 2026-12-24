@@ -1,0 +1,95 @@
+/* AI Systems Lab look. Colours and fonts are in .streamlit/config.toml. */
+
+.stApp {
+  background: radial-gradient(ellipse at 50% 20%, #06315a 0%, #021a33 45%, #010d1f 100%);
+}
+[data-testid="stHeader"] {
+  background: transparent;
+}
+
+/* Headlines: capitals and glow, with a cyan bar underneath. */
+h1 {
+  font-weight: 800 !important;
+  text-transform: uppercase;
+  text-shadow: 0 0 18px rgba(255, 255, 255, 0.25);
+}
+h1 .stMarkdownColoredText {
+  text-shadow: 0 0 22px rgba(25, 211, 230, 0.7);
+}
+h1::after {
+  content: "";
+  display: block;
+  width: 96px;
+  height: 5px;
+  margin-top: 16px;
+  background: #2fe6f0;
+  box-shadow: 0 0 16px #19d3e6;
+}
+
+/* Cards */
+[data-testid="stForm"],
+[data-testid="stMetric"],
+[data-testid="stExpander"] details {
+  border: 2px solid rgba(47, 230, 240, 0.7);
+  border-radius: 20px;
+  background: linear-gradient(90deg, rgba(6, 49, 90, 0.65), rgba(2, 26, 51, 0.35));
+  box-shadow: 0 0 18px rgba(25, 211, 230, 0.25);
+}
+[data-testid="stMetric"] {
+  padding: 14px 20px;
+}
+[data-testid="stMetricValue"] {
+  color: #2fe6f0;
+  font-weight: 700;
+}
+
+/* Dark text on cyan, so the button is readable. */
+[data-testid="stBaseButton-primaryFormSubmit"],
+[data-testid="stBaseButton-primaryFormSubmit"] p {
+  color: #012036 !important;
+  font-weight: 700;
+}
+[data-testid="stBaseButton-primaryFormSubmit"] {
+  border-radius: 60px;
+  padding: 8px 28px;
+  box-shadow: 0 0 22px rgba(25, 211, 230, 0.5);
+}
+
+/* The logo: in the sidebar, and in the same bottom-right spot on every page. */
+[data-testid="stSidebarLogo"] {
+  height: 72px;
+  border-radius: 50%;
+  box-shadow: 0 0 20px rgba(25, 211, 230, 0.5);
+}
+[data-testid="stSidebarHeader"] {
+  height: auto;
+  padding-top: 20px;
+  padding-bottom: 12px;
+}
+.stApp::after {
+  content: "";
+  position: fixed;
+  right: 28px;
+  bottom: 28px;
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  background: url("/app/static/logo.png") center / cover;
+  box-shadow: 0 0 24px rgba(25, 211, 230, 0.5);
+  pointer-events: none;
+}
+/* Room to scroll the last lines clear of the logo. */
+[data-testid="stMainBlockContainer"] {
+  padding-bottom: 150px;
+}
+/* On narrower windows it would cover text. The logo at the top still shows. */
+@media (max-width: 1200px) {
+  .stApp::after {
+    display: none;
+  }
+}
+
+/* Lets the page gradient show through the chart's own dark background. */
+[data-testid="stVegaLiteChart"] {
+  mix-blend-mode: screen;
+}
