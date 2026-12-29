@@ -88,7 +88,7 @@ if runs:
 
 if mode == "Replay":
     st.info(
-        "**What I learned:** v3 has the longest prompt but used the fewest tokens in total. "
-        "Across the three cities, v2's extra rules gave the longest answers on average, and v3's "
-        "fixed format gave the shortest."
+        "**What I learned:** averaged over the three cities, v3 used the fewest tokens in total "
+        "despite having the longest prompt. Its fixed format gave the shortest answers, while "
+        "v2's extra rules gave the longest."
     )
