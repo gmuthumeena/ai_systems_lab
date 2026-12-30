@@ -105,7 +105,12 @@ def test_week01_live_uses_three_requests(calls):
 
 def test_week02_replay_is_free(calls):
     page = open_page("weeks/week02.py")
-    assert [tab.label for tab in page.tabs] == ["Results", "Request by request", "Prompts"]
+    assert [tab.label for tab in page.tabs] == [
+        "Results",
+        "Request by request",
+        "Models",
+        "Prompts",
+    ]
     for request_id in range(1, 11):
         page.selectbox[0].set_value(request_id).run()
         assert not page.exception
@@ -119,3 +124,9 @@ def test_week02_shows_what_v1_made_up(calls):
     currency = table[table["Field"] == "budget currency"].iloc[0]
     assert "made up" in currency["v1 · Fields"]
     assert currency["v2 · No guessing"] == "✓ not given"
+
+
+def test_week02_compares_three_models(calls):
+    table = open_page("weeks/week02.py").table[2].value.set_index("Result")
+    assert list(table.loc["Correct"]) == ["84 → 96", "37 → 88", "81 → 75"]
+    assert list(table.loc["Format errors"]) == ["0 → 0", "64 → 0", "40 → 38"]

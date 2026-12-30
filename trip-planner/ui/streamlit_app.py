@@ -18,7 +18,8 @@ from ui.roadmap import MONTHS, Week  # noqa: E402
 UI = Path(__file__).resolve().parent
 LOGO = UI / "static" / "logo.png"
 
-st.set_page_config(page_title="AI Systems Lab", page_icon=str(LOGO))
+# No page_title here: it would replace every page's own name in the browser tab.
+st.set_page_config(page_icon=str(LOGO))
 st.html(UI / "brand.css")
 st.logo(LOGO, size="large")
 

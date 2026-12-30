@@ -60,17 +60,21 @@ if runs:
             show_plan(run["text"])
 
     with compare_tab:
+        # One column per prompt, so the table fits on a phone.
+        rows = ["Input tokens", "Output tokens", "Seconds", "Timed entries", "Check first"]
         st.table(
-            {
-                "Prompt": names,
-                "Input tokens": [run["input_tokens"] for run in runs.values()],
-                "Output tokens": [run["output_tokens"] for run in runs.values()],
-                "Seconds": [f"{run['ms'] / 1000:.1f}" for run in runs.values()],
-                "Timed entries": [count_timed_entries(run["text"]) for run in runs.values()],
-                "Check first": [
-                    "Yes" if has_check_first(run["text"]) else "No" for run in runs.values()
-                ],
-            }
+            {"Result": rows}
+            | {
+                name: [
+                    str(run["input_tokens"]),
+                    str(run["output_tokens"]),
+                    f"{run['ms'] / 1000:.1f}",
+                    str(count_timed_entries(run["text"])),
+                    "Yes" if has_check_first(run["text"]) else "No",
+                ]
+                for name, run in zip(names, runs.values(), strict=True)
+            },
+            alt="Tokens, time and format of each prompt's answer",
         )
         st.caption(
             "Timed entries are lines that start with a time; v2 also lists travel. "
@@ -84,6 +88,11 @@ if runs:
             color="#2fe6f0",
             horizontal=True,
             height=220,
+            alt="Output tokens: "
+            + ", ".join(
+                f"{name} {run['output_tokens']}"
+                for name, run in zip(names, runs.values(), strict=True)
+            ),
         )
 
 if mode == "Replay":

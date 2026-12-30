@@ -34,6 +34,9 @@ def show_plan(text: str) -> None:
         st.markdown(text.replace("$", r"\$").replace("\n", "  \n"))
         return
     stops, note = parsed
-    st.table([{"Time": s.time, "Place": s.place, "Why it fits": s.why} for s in stops])
+    st.table(
+        [{"Time": s.time, "Place": s.place, "Why it fits": s.why} for s in stops],
+        alt="The day plan: time, place and why each stop fits",
+    )
     if note:
         st.warning(f"**Check first:** {note}".replace("$", r"\$"))

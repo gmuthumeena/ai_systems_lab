@@ -38,7 +38,7 @@ uv run streamlit run ui/streamlit_app.py
 - **Trip Planner:** plan a day in a city. Each plan uses one LLM request.
 - **Weekly builds:** all 24 weeks of Season 1. Week 1 replays saved runs of the
   three prompts for free, or runs them live with three requests. Week 2 replays
-  both trip spec prompts on the 10 test requests.
+  both trip spec prompts on the 10 test requests, and compares three models.
 
 When a week ships, add `ui/weeks/weekNN.py` and it is marked as shipped.
 

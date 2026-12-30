@@ -5,6 +5,11 @@ showEmailPrompt = false
 # Serves ui/static/ at /app/static/ for the fonts and artwork.
 enableStaticServing = true
 
+[client]
+# Hides the Deploy button and developer menu. To get them back for one run, add
+# --client.toolbarMode=developer
+toolbarMode = "viewer"
+
 [browser]
 gatherUsageStats = false
 
