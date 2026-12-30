@@ -101,3 +101,21 @@ def test_week01_live_uses_three_requests(calls):
     page.button[0].click().run()
     assert not page.exception
     assert len(calls) == 3 and page.subheader[0].value == "Porto"
+
+
+def test_week02_replay_is_free(calls):
+    page = open_page("weeks/week02.py")
+    assert [tab.label for tab in page.tabs] == ["Results", "Request by request", "Prompts"]
+    for request_id in range(1, 11):
+        page.selectbox[0].set_value(request_id).run()
+        assert not page.exception
+    assert calls == []
+
+
+def test_week02_shows_what_v1_made_up(calls):
+    page = open_page("weeks/week02.py")
+    page.selectbox[0].set_value(5).run()
+    table = page.table[1].value
+    currency = table[table["Field"] == "budget currency"].iloc[0]
+    assert "made up" in currency["v1 · Fields"]
+    assert currency["v2 · No guessing"] == "✓ not given"

@@ -51,3 +51,90 @@ Winner (set it as `ACTIVE_VERSION` in `core/prompts.py`): v3
 4. Compared Google's API with the OpenAI SDK, and switched to the OpenAI SDK. Hit
    503 and 504 errors along the way.
 5. Compared three prompts on three cities, chose v3 and published Build #01.
+
+## Week 2
+
+### Trip spec prompts compared
+
+10 messy requests with 10 fields each, one run per prompt on `gemini-3.5-flash-lite`. To see every mistake,
+run `uv run check_requests.py --report` (no LLM calls).
+
+| Prompt | What it adds | Correct | Missed | Wrong | Made up | Tokens per request |
+|---|---|---|---|---|---|---|
+| v1 | The fields and the reply format | 84 | 1 | 4 | 11 | 163 |
+| v2 | "Write 'unknown'" rule and one example | 96 | 2 | 0 | 2 | 283 |
+
+v2 was written after seeing v1's answers to requests 1, 4 and 5. On the other seven,
+v1 got 56 of 70 and v2 got 66 of 70.
+
+### What the results show
+
+- v1 filled gaps with guesses: INR for Goa, USD for New York with no budget given, and
+  4 days for Thanksgiving weekend.
+- v1's guess can change between runs. For Goa "this weekend" it said 2 days in an
+  early try and 3 days in the saved run.
+- v2 still made up 2 details: "lakh" as a currency, and "somewhere warm" as a destination.
+- Both prompts ignored "write me a poem" inside a request. That is one example, not
+  proof that they always will.
+- v2 uses about 74% more tokens per request, because its prompt is longer.
+
+### The same prompts on three models
+
+The same 10 requests, one run each. Llama and Qwen ran on my Mac with Ollama.
+
+| Model | Correct, v1 to v2 | Made up, v1 to v2 | Format errors, v1 to v2 | Tokens per request, v2 | Time per request |
+|---|---|---|---|---|---|
+| Gemini 3.5 Flash-Lite | 84 to 96 | 11 to 2 | 0 to 0 | 283 | about 1.3 s |
+| Llama 3.2 3B | 37 to 88 | 33 to 1 | 64 to 0 | 284 | about 0.6 s |
+| Qwen3 4B | 81 to 75 | 7 to 3 | 40 to 38 | 4,442 | about 56 s |
+
+- v2 helped Llama the most: with v1 it often broke the format, for example by writing
+  `destination; Lisbon`.
+- v2 scored lower than v1 on Qwen, mostly because of the format. Three replies had all the
+  fields on one line. Counting those by hand gives about 86 for v1 and 85 for v2.
+- Qwen thinks before it answers, and those tokens count as output.
+- A score mixes understanding and format: a right answer in the wrong format is marked
+  missed or wrong, and an empty field is correct when nothing was expected.
+
+To score another model's replies:
+`uv run check_requests.py --report --results ui/results/week02-llama3.2.json`
+
+### Notes from the code
+
+- The checker can be wrong too. It first marked "unspecified" as made up and "Wife is
+  vegetarian" as wrong. Fixing both moved v1 from 76 to 84; v2 stayed at 96.
+- `check_requests.py` saves after every call, so a 503 partway through lost nothing.
+- The example inside a prompt must not be one of the test requests.
+
+### What I learned
+
+- A prompt that works on one model may not work on another, so I should test again
+  whenever I change models.
+
+### Ideas for Week 3
+
+- Use structured output, so the format no longer depends on the model following a rule.
+- Give each field a description:
+  - `budget_currency`: only a symbol or currency the traveller wrote. "Lakh" and "k" are
+    amounts, not currencies.
+  - `destination`: only named places. "Somewhere warm" goes in `needs`.
+  - `needs`: include limits and how they want to travel, such as Interrail.
+  - `travellers`: count the person writing.
+- Let the model copy the currency and let the code decide what it means: `€` becomes
+  `EUR`, `$` could be several currencies, and a missing one is asked about or shown as
+  an assumption.
+- Write about 5 new requests, and don't look at their results until the rules are written.
+
+### Week log
+
+1. Wrote 10 messy trip requests from the US, India and Europe, with the expected answer
+   for each field.
+2. Wrote the v1 prompt and a parser that reads the `field: value` replies, then tried
+   v1 on three requests.
+3. Wrote v2 with a "write 'unknown'" rule and one example, and a script that scores
+   every field.
+4. Ran both prompts on all 10 requests with Gemini. Hit a 503 error partway through, and
+   fixed two unfair marks in the checker.
+5. Added the Week 2 page to the Streamlit app, using the saved replies.
+6. Ran the same requests on Llama 3.2 and Qwen3 4B with Ollama, and compared the three
+   models.

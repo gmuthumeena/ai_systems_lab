@@ -3,8 +3,11 @@
 Season 1 of AI Systems Lab: a team of AI agents that turns one sentence into a
 checked, shareable trip plan, built in public over 24 weeks.
 
-**Week 1 (now):** a FastAPI endpoint that asks an LLM to plan one day in a city,
+**Week 1:** a FastAPI endpoint that asks an LLM to plan one day in a city,
 and logs the tokens and time of every call.
+
+**Week 2 (now):** two prompts that pull the details out of a messy trip request,
+scored on 10 test requests.
 
 ## Run it
 
@@ -34,7 +37,8 @@ uv run streamlit run ui/streamlit_app.py
 
 - **Trip Planner:** plan a day in a city. Each plan uses one LLM request.
 - **Weekly builds:** all 24 weeks of Season 1. Week 1 replays saved runs of the
-  three prompts for free, or runs them live with three requests.
+  three prompts for free, or runs them live with three requests. Week 2 replays
+  both trip spec prompts on the 10 test requests.
 
 When a week ships, add `ui/weeks/weekNN.py` and it is marked as shipped.
 
@@ -67,12 +71,15 @@ prompts to improve its products. Don't send anything private.
 ```
 core/llm.py          the only file that calls the LLM
 core/config.py       settings from .env
-core/prompts.py      system prompts v1 to v3
+core/prompts.py      prompts for the day planner and the trip spec parser
 core/plan_text.py    reads the stops out of a plan
+core/spec_text.py    reads the fields out of a trip spec reply
+core/spec_score.py   marks each field against the expected answer
 app/main.py          the API
 ui/                  the Streamlit app: planner, roadmap and weekly pages
 hello_llm.py         smallest possible call
 compare_prompts.py   runs the 3 prompts on 3 cities (9 requests)
+check_requests.py    scores the trip spec prompts on 10 messy requests (20 requests)
 agents/              one folder per mini-project, starting with trip_spec_parser
 ```
 
