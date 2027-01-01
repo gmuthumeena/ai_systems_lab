@@ -31,7 +31,7 @@ ShortText = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1
 
 
 class DayRequest(BaseModel):
-    city: ShortText = Field(examples=["Lisbon"])
+    city: ShortText = Field(examples=["London"])
     interests: list[ShortText] = Field(
         default=[], max_length=10, examples=[["food", "slow mornings"]]
     )

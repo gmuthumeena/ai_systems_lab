@@ -16,6 +16,18 @@ Token figures are the average (and range) of one run each for Lisbon, Tokyo and 
 
 Winner (set it as `ACTIVE_VERSION` in `core/prompts.py`): v3
 
+### The same prompts on the new demo cities
+
+Rerun on 1 January 2027 for New York, London and Chennai, one run each.
+
+| Prompt | Output tokens | Input and output tokens |
+|---|---|---|
+| v1 | 393 (301-508) | 423 |
+| v2 | 435 (416-451) | 505 |
+| v3 | 169 (155-178) | 292 |
+
+The order is the same as before: v3 used the fewest tokens and v2 the most.
+
 ### What surprised me
 
 - The longest prompt (v3, 122 input tokens) used the fewest tokens in total: about

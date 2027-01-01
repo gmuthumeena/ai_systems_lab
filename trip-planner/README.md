@@ -1,7 +1,7 @@
 # Trip Planner
 
-Season 1 of AI Systems Lab: a team of AI agents that turns one sentence into a
-checked, shareable trip plan, built in public over 24 weeks.
+Season 1 of AI Systems Lab: one app that turns a sentence into a trip plan, and
+grows into a corporate travel tool. Built in public, with 24 builds over 26 weeks.
 
 **Week 1:** a FastAPI endpoint that asks an LLM to plan one day in a city,
 and logs the tokens and time of every call.
@@ -24,7 +24,7 @@ uv run uvicorn app.main:app --reload
 Open http://localhost:8000/docs and try `POST /plan-day`:
 
 ```json
-{"city": "Lisbon", "interests": ["food", "slow mornings"]}
+{"city": "London", "interests": ["food", "slow mornings"]}
 ```
 
 The response has `plan`, `input_tokens`, `output_tokens` and `ms`.
@@ -36,7 +36,7 @@ uv run streamlit run ui/streamlit_app.py
 ```
 
 - **Trip Planner:** plan a day in a city. Each plan uses one LLM request.
-- **Weekly builds:** all 24 weeks of Season 1. Week 1 replays saved runs of the
+- **Weekly builds:** all 24 builds of Season 1. Week 1 replays saved runs of the
   three prompts for free, or runs them live with three requests. Week 2 replays
   both trip spec prompts on the 10 test requests, and compares three models.
 

@@ -1,4 +1,4 @@
-"""The 24 weekly builds of Season 1. Add a page in weeks/ when a build ships."""
+"""The 24 builds of Season 1, over 26 weeks. Add a page in weeks/ when a build ships."""
 
 from dataclasses import dataclass
 from pathlib import Path
@@ -21,50 +21,52 @@ class Week:
         return self.page.exists()
 
 
-# Month name -> (short title, what gets built) for each of its four weeks.
-_PLAN = {
-    "M1 · Trip Spec Parser": [
-        ("First LLM call", "A first LLM call from a FastAPI backend, and three prompts compared"),
-        ("Prompt templates", "Prompt templates and a test file of 10 messy trip requests"),
-        ("Trip spec as JSON", "One sentence to a validated trip spec with structured output"),
-        ("Release v1", "Trip Spec Parser v1 with README, tests and demo"),
-    ],
-    "M2 · Itinerary Planning Agent": [
-        ("Multi-day itinerary", "A trip spec to a multi-day itinerary as JSON"),
-        ("Streamed results", "One text box, with the plan streamed as it is written"),
-        ("Cost tracking", "Tokens, cost and time for every plan"),
-        ("Release v1", "Itinerary Planning Agent v1 with README, tests and demo"),
-    ],
-    "M3 · Flight and Hotel Agents": [
-        ("Flight search", "Tool calling with Duffel flight search in test mode"),
-        (
-            "Rank the options",
-            "Flights ranked by price and duration, stays by distance to the sights",
-        ),
-        ("Agents in parallel", "Both agents running at the same time, with retries"),
-        ("Release v1", "Flight and Hotel Research Agents v1, open source"),
-    ],
-    "M4 · City Guide Q&A": [
-        ("Index the guides", "Wikivoyage city guides chunked and indexed with pgvector"),
-        ("Cited answers", "Answers about a city with links to their sources"),
-        ("Retrieval tests", "Chunk size and top-k compared"),
-        ("Release v1", "City Guide Q&A v1 with README, tests and demo"),
-    ],
-    "M5 · Coordinator and Budget": [
-        ("Coordinator", "Specialists as tools, one shared trip context, and traces"),
-        ("Budget agent", "Totals, scenarios, overrun alerts and the conflict rule"),
-        ("Replanning", "Replans for weather and opening hours, and a booking approval gate"),
-        ("Group mode", "Each traveller adds preferences through the share link"),
-    ],
-    "M6 · Eval Kit and launch": [
-        ("Eval Kit", "Test sets of trip requests, rule checks and an LLM judge"),
-        ("Eval Kit v1", "A pass rate, cost and speed report for any LLM app"),
-        ("One app", "The six mini-projects wired together, with a map, in Docker"),
-        ("Launch", "Monitoring, a cost cap and the public launch"),
-    ],
-}
-
+# Weeks 13 and 26 are catch-up weeks with no build, so they are left out.
 MONTHS: dict[str, list[Week]] = {
-    month: [Week(m * 4 + i, *entry) for i, entry in enumerate(entries, 1)]
-    for m, (month, entries) in enumerate(_PLAN.items())
+    "M1 · Trip Request to JSON": [
+        Week(
+            1,
+            "First LLM call",
+            "A first LLM call from a FastAPI backend, and three prompts compared",
+        ),
+        Week(2, "Prompt templates", "Prompt templates and a test file of 10 messy trip requests"),
+        Week(3, "Trip spec as JSON", "One sentence to a validated trip spec, with a retry"),
+        Week(4, "Release 1", "The 10 requests scored, with README and demo"),
+    ],
+    "M2 · Itinerary, Live Online": [
+        Week(5, "Multi-day itinerary", "A trip spec to a multi-day itinerary as JSON"),
+        Week(6, "Streamed results", "A web page with one text box and streamed results"),
+        Week(7, "Compare models", "Quality, cost and speed compared on 20 test requests"),
+        Week(
+            8, "Release 2", "The app online for everyone, with a request limit and a daily cost cap"
+        ),
+    ],
+    "M3 · Flight and Hotel Tools": [
+        Week(9, "Flight search", "Tool calling with flight search, and a trace for every step"),
+        Week(10, "Hotel search", "Hotels searched in parallel with flights, with retries"),
+        Week(11, "MCP server", "Both searches behind one MCP server"),
+        Week(12, "Release 3", "A budget tool in plain Python, and 20 tool-choice tests"),
+    ],
+    "M4 · City Guide RAG": [
+        Week(
+            14,
+            "Index the guides",
+            "Wikivoyage city guides split into chunks and stored in pgvector",
+        ),
+        Week(15, "Cited answers", "Answers with source links, or “I don't know”"),
+        Week(16, "Retrieval tests", "Chunk size and search methods compared on 30 questions"),
+        Week(17, "Release 4", "Itineraries that use the guide and check opening hours"),
+    ],
+    "M5 · Corporate Layer": [
+        Week(18, "Coordinator", "One coordinator that calls all the tools"),
+        Week(19, "Travel policy", "A policy check, with demo traveller and manager roles"),
+        Week(20, "Approval and audit", "Manager approval and an audit log"),
+        Week(21, "Release 5", "10 prompt injection attacks added to the tests, and fixes"),
+    ],
+    "M6 · Launch": [
+        Week(22, "Replanning", "“It's raining” changes only the days affected"),
+        Week(23, "Automatic tests", "The test sets run on every code change"),
+        Week(24, "Monitoring", "Cost, speed and failures tracked, with alerts and caching"),
+        Week(25, "Release 6", "Public launch, case study and demo video"),
+    ],
 }

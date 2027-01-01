@@ -1,7 +1,7 @@
 """Day 5: run every system prompt on every city and save the plans side by side.
 
     uv run compare_prompts.py                 3 prompts x 3 cities = 9 requests
-    uv run compare_prompts.py Lisbon          3 requests
+    uv run compare_prompts.py London          3 requests
 
 Results are added to prompt-results.md after each call, so hitting the quota
 halfway loses nothing. Run the remaining cities later.
@@ -18,7 +18,7 @@ INTERESTS = ["food", "slow mornings"]
 
 
 def main() -> None:
-    cities = sys.argv[1:] or ["Lisbon", "Tokyo", "Jaipur"]
+    cities = sys.argv[1:] or ["New York", "London", "Chennai"]
     for city in cities:
         for version, system in DAY_PLANNER_PROMPTS.items():
             try:

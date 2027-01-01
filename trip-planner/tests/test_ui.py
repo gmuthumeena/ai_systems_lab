@@ -45,8 +45,9 @@ def test_shape_checks():
     assert has_check_first(V3_PLAN) and not has_check_first("09:30 AM - Coffee")
 
 
-def test_roadmap_has_24_weeks_in_order():
-    assert [w.number for weeks in MONTHS.values() for w in weeks] == list(range(1, 25))
+def test_roadmap_has_every_build_week_in_order():
+    build_weeks = [n for n in range(1, 27) if n not in (13, 26)]
+    assert [w.number for weeks in MONTHS.values() for w in weeks] == build_weeks
 
 
 def test_app_opens_without_calling_the_llm(calls):

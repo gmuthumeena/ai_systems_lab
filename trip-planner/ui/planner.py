@@ -17,7 +17,7 @@ art.image(Path(__file__).parent / "static" / "brain.png")
 
 # In a form, nothing runs until the button is pressed.
 with st.form("plan"):
-    city = st.text_input("City", placeholder="Lisbon", max_chars=100).strip()
+    city = st.text_input("City", placeholder="London", max_chars=100).strip()
     interests = st.multiselect("Interests", SUGGESTIONS, accept_new_options=True, max_selections=10)
     submitted = st.form_submit_button("Plan my day", type="primary")
 
